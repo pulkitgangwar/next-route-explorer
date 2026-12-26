@@ -3,7 +3,7 @@
   "displayName": "Route Explorer for Next.js",
   "description": "See every page, layout, route handler, middleware and server action in your App Router project. Jump to any of them, and send test requests to your API routes.",
   "version": "0.1.0",
-  "publisher": "local-dev",
+  "publisher": "pulkitgangwar",
   "license": "MIT",
   "icon": "images/icon.png",
   "repository": {

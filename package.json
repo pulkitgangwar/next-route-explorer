@@ -1,0 +1,148 @@
+{
+  "name": "next-route-explorer",
+  "displayName": "Route Explorer for Next.js",
+  "description": "See every page, layout, route handler, middleware and server action in your App Router project. Jump to any of them, and send test requests to your API routes.",
+  "version": "0.1.0",
+  "publisher": "local-dev",
+  "license": "MIT",
+  "icon": "images/icon.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/pulkitgangwar/next-route-explorer.git"
+  },
+  "bugs": {
+    "url": "https://github.com/pulkitgangwar/next-route-explorer/issues"
+  },
+  "homepage": "https://github.com/pulkitgangwar/next-route-explorer#readme",
+  "private": true,
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "nextjs",
+    "app router",
+    "routes",
+    "server actions",
+    "api client"
+  ],
+  "extensionKind": [
+    "workspace"
+  ],
+  "main": "./dist/extension.js",
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": "limited",
+      "description": "The base URL for test requests is ignored when a workspace sets it.",
+      "restrictedConfigurations": [
+        "routeExplorer.baseUrl"
+      ]
+    }
+  },
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "routeExplorer",
+          "title": "Route Explorer",
+          "icon": "media/icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "routeExplorer": [
+        {
+          "id": "routeExplorer.routes",
+          "name": "Routes"
+        }
+      ]
+    },
+    "viewsWelcome": [
+      {
+        "view": "routeExplorer.routes",
+        "contents": "No App Router project found. Open a folder that contains a Next.js project with an app directory.\n[Scan Again](command:routeExplorer.refresh)"
+      }
+    ],
+    "commands": [
+      {
+        "command": "routeExplorer.refresh",
+        "title": "Refresh",
+        "category": "Route Explorer",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "routeExplorer.sendRequest",
+        "title": "Send Test Request",
+        "category": "Route Explorer",
+        "icon": "$(play)"
+      },
+      {
+        "command": "routeExplorer.open",
+        "title": "Open Source",
+        "category": "Route Explorer"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "routeExplorer.refresh",
+          "when": "view == routeExplorer.routes",
+          "group": "navigation"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "routeExplorer.sendRequest",
+          "when": "view == routeExplorer.routes && viewItem == handler",
+          "group": "inline"
+        },
+        {
+          "command": "routeExplorer.sendRequest",
+          "when": "view == routeExplorer.routes && viewItem == handler",
+          "group": "navigation"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "routeExplorer.sendRequest",
+          "when": "false"
+        },
+        {
+          "command": "routeExplorer.open",
+          "when": "false"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Route Explorer",
+      "properties": {
+        "routeExplorer.baseUrl": {
+          "type": "string",
+          "default": "",
+          "scope": "resource",
+          "markdownDescription": "Where to send test requests, such as `http://localhost:3000`. Leave empty to use the port in each project's `dev` script."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "npm run build:extension && npm run build:webview",
+    "build:extension": "esbuild src/extension.ts --bundle --platform=node --format=cjs --target=node20 --external:vscode --outfile=dist/extension.js --minify",
+    "build:webview": "esbuild src/webview/main.ts --bundle --platform=browser --format=iife --target=chrome122 --outfile=dist/webview.js --minify",
+    "check": "tsc && tsc -p src/webview",
+    "test": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test 'test/*.test.ts'",
+    "test:integration": "npm run build && node test/integration/launch.mjs",
+    "vscode:prepublish": "npm run check && npm run build",
+    "package": "vsce package --no-dependencies"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.43",
+    "@types/vscode": "~1.90.0",
+    "@vscode/test-electron": "^4.0.0",
+    "@vscode/vsce": "^4.1.1",
+    "esbuild": "^0.28.2",
+    "typescript": "^7.1.2"
+  }
+}
